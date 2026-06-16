@@ -2,6 +2,7 @@ package sqlite
 
 import (
 	"database/sql"
+	"log/slog"
 
 	_ "modernc.org/sqlite"
 )
@@ -29,6 +30,8 @@ func (s *SQLite) Connect() (*sql.DB, error) {
 		db.Close()
 		return nil, err
 	}
+
+	slog.Info("Successfully connected to SQLite database", "name", s.Name)
 
 	s.db = db
 

@@ -20,6 +20,8 @@ type DBConfig struct {
 
 type Config struct {
 	DBConfig
+	Port int
+	Env  string
 }
 
 func (c *Config) validate() error {
@@ -46,8 +48,10 @@ func LoadConfig() (*Config, error) {
 
 	cfg := &Config{
 		DBConfig: DBConfig{
-			Name: loadStrEnv("DB_NAME", "finances"),
+			Name: loadStrEnv("DB_NAME", "finances.db"),
 		},
+		Port: loadIntEnv("PORT", 8080),
+		Env:  loadStrEnv("ENV", "dev"),
 	}
 
 	if err := cfg.validate(); err != nil {
