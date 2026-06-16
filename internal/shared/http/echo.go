@@ -1,6 +1,7 @@
 package httpecho
 
 import (
+	"net/http"
 	"strings"
 
 	"github.com/EduCoelhoTs/personal-house-fin-manager/internal/shared/server"
@@ -18,7 +19,7 @@ func New() *Echo {
 	}
 }
 
-func (e *Echo) RegisterRoutes(routes server.Routes[echo.HandlerFunc, echo.MiddlewareFunc]) error {
+func (e *Echo) RegisterRoutes(routes server.Routes[echo.HandlerFunc, echo.MiddlewareFunc]) {
 
 	e.Handler.Use(middleware.Recover())
 	e.Handler.Use(middleware.RequestLogger())
@@ -38,7 +39,10 @@ func (e *Echo) RegisterRoutes(routes server.Routes[echo.HandlerFunc, echo.Middle
 			)
 		}
 	}
-	return nil
+}
+
+func (e *Echo) GetHandler() http.Handler {
+	return e.Handler
 }
 
 func normalizeGroup(path string) string {
